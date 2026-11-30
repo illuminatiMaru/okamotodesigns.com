@@ -153,7 +153,7 @@ def build():
 <div class="apps">
 <a class="app" href="beamcalc/"><img src="beamcalc/img/icon.png" alt=""><div><h3>Photon BeamCalc</h3><p>Throw distance, beam size, lens angle, and raked floor pools. On the App Store for iPhone and Google Play for Android.</p></div></a>
 <a class="app" href="fixtures/"><img src="fixtures/img/icon.png" alt=""><div><h3>Photon Fixtures</h3><p>Fixture modes, DMX charts, chain math, and patch sheets on your phone, from GDTF Share and the Open Fixture Library. On the App Store for iPhone and Google Play for Android.</p></div></a>
-<a class="app" href="hanafuda/"><img src="hanafuda/img/icon.png" alt=""><div><h3>Hanafuda Sensei</h3><p>Learn and play Koi-Koi and Sakura, two classic games with Japanese flower cards. Free, no ads. Now in testing on iPhone and Android.</p></div></a>
+<a class="app" href="hanafuda/"><img src="hanafuda/img/icon.png" alt=""><div><h3>Hanafuda Sensei</h3><p>Learn and play Koi-Koi and Sakura, two classic games with Japanese flower cards. Free, no ads, with a kids deck. Now in testing on iPhone and Android.</p></div></a>
 </div>
 </div></section>
 
@@ -358,6 +358,17 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
 <div class="app" style="border:0;padding:0;background:none"><img src="{up}img/icon.png" alt=""><div><h1>Hanafuda Sensei</h1><p class="date">Learn and play Koi-Koi and Sakura, from okamotodesigns</p></div></div>
 <p><em>For my dad, Kazuto, and my uncle, Matsuo, who patiently taught me to play when I was a child.</em></p>
 {intro}
+<h2>What's in it</h2>
+<ul>
+<li>Two games: Koi-Koi, and Sakura, the Hawaii-style game, both played against the computer.</li>
+<li>Learn as you play: a coach that points out a better play, a tracker that shows which scoring hands you're working toward, and pictures of the cards that scored.</li>
+<li>House Rules, so it plays the way your family plays.</li>
+<li>Card sounds recorded from a real deck slapped on wood, with a switch to turn them off.</li>
+<li>Two decks: the classic traditional art, and a free kids deck with big, simple pictures.</li>
+<li>Plays upright or sideways on iPhone, Android phones and Android tablets.</li>
+<li>Stats, a card gallery by month, and full rules pages.</li>
+</ul>
+<p>Pick your phone:</p>
 <h2>iPhone</h2>
 <ol>
 <li>Get the free <a href="https://apps.apple.com/us/app/testflight/id899247664">TestFlight</a> app from the App Store.</li>
@@ -369,7 +380,7 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
 <li>Tap {step_link(HANAFUDA_PLAY, "Get it on Google Play")}, then Install. It's listed as early access while it's in beta.</li>
 </ol>
 <p>Something broken or confusing? <a href="mailto:{EMAIL}?subject=Hanafuda%20Sensei%20feedback">Tell me</a>. That's the whole point of a beta.</p>
-<p class="date">Card art: the traditional-color hanafuda designs by Louie Mantia and すけじょ, card back by Spenĉjo, from <a href="https://commons.wikimedia.org/wiki/Category:SVG_Hanafuda_with_traditional_colors_(black_border)">Wikimedia Commons</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="{up}cards/">Download the card files</a>.</p>
+<p class="date">Card art: the traditional-color hanafuda designs by Louie Mantia and すけじょ, card back by Spenĉjo, from <a href="https://commons.wikimedia.org/wiki/Category:SVG_Hanafuda_with_traditional_colors_(black_border)">Wikimedia Commons</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="{up}cards/">Download the card files</a>. The kids deck is our own artwork, © okamotodesigns.</p>
 <p class="date"><a href="{up}privacy/">Privacy policy</a></p>
 </div>
 """
@@ -377,14 +388,14 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
     hf_public = hanafuda_page("",
         "<p><strong>Beta testers wanted.</strong> Hanafuda is the Japanese flower card game. Play Koi-Koi, its classic two-player game, or Sakura, the Hawaii-style game where every card you capture counts. "
         "Hanafuda Sensei teaches you as you play, with a coach and pictured rules. It's free, with no ads and no account. "
-        "Try it, and tell me where it lost you. Pick your phone:</p>",
+        "Try it, and tell me where it lost you.</p>",
         HANAFUDA_TF_PUBLIC)
     os.makedirs(os.path.join(ROOT, "hanafuda"), exist_ok=True)
     open(os.path.join(ROOT, "hanafuda", "index.html"), "w", encoding="utf-8").write(
-        page("Hanafuda Sensei | okamotodesigns", "Learn and play Koi-Koi and Sakura, games with Japanese flower cards. Free, no ads. Beta testers wanted on iPhone and Android.", hf_public, 1, path="hanafuda/"))
+        page("Hanafuda Sensei | okamotodesigns", "Learn and play Koi-Koi and Sakura, games with Japanese flower cards. Free, no ads, with a kids deck. Beta testers wanted on iPhone and Android.", hf_public, 1, path="hanafuda/"))
 
     hf_family = hanafuda_page("../",
-        "<p>This is an early test version for family. It's free, with no ads and no account. Pick your phone:</p>",
+        "<p>This is an early test version for family. It's free, with no ads and no account.</p>",
         HANAFUDA_TF_FAMILY)
     os.makedirs(os.path.join(ROOT, "hanafuda", HANAFUDA_FAMILY_SLUG), exist_ok=True)
     open(os.path.join(ROOT, "hanafuda", HANAFUDA_FAMILY_SLUG, "index.html"), "w", encoding="utf-8").write(
