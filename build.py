@@ -360,7 +360,7 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
 {intro}
 <h2>What's in it</h2>
 <ul>
-<li>Three games: Koi-Koi; Sakura, the Hawaii-style game; and Hachi-Hachi, for three players. All played against the computer.</li>
+<li>Three games: Koi-Koi; Sakura, the Hawaii-style game, for 2 to 6 players with partners at 4 or 6; and Hachi-Hachi, for three players. All played against the computer.</li>
 <li>Learn as you play: a coach that points out a better play, a tracker that shows which scoring hands you're working toward, and pictures of the cards that scored.</li>
 <li>House Rules, so it plays the way your family plays.</li>
 <li>Card sounds recorded from a real deck slapped on wood, with a switch to turn them off.</li>
@@ -402,18 +402,18 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
         page("Hanafuda Sensei | okamotodesigns", "Hanafuda Sensei family test.", hf_family, 2,
              path=f"hanafuda/{HANAFUDA_FAMILY_SLUG}/", noindex=True))
 
-    # Hanafuda Sensei privacy policy (2026-11-20; 2026-11-22 adds Sakura, settings and stats). Facts checked against the app code: no network
+    # Hanafuda Sensei privacy policy (2026-11-20; 2026-11-22 adds Sakura, settings and stats; 2026-12-07 adds Hachi-Hachi and the 1.3 fortune number, a random Long stored under SaveStore key "omikuji", never sent). Facts checked against the app code: no network
     # code at all; it saves the running match (seed and moves) and a "welcome seen" flag on the device.
     hpp = f"""
 <div class="wrap prose">
 <p><a href="../">&larr; Hanafuda Sensei</a></p>
 <h1>Hanafuda Sensei Privacy Policy</h1>
-<p class="date">Effective November 22, 2026</p>
+<p class="date">Effective December 7, 2026</p>
 <p>Hanafuda Sensei is a hanafuda game (Koi-Koi, Sakura and Hachi-Hachi) from okamotodesigns, for Android and iPhone.</p>
 <h2>What the app collects</h2>
 <p>Nothing. The app has no accounts, ads, analytics, or tracking, and it doesn't use the internet. Nothing about you or your games is sent to okamotodesigns or anyone else.</p>
 <h2>What stays on your device</h2>
-<p>Your games in progress, so you can pick up where you left off; your House Rules and other settings; your stats; and whether you've seen the welcome screen. They never leave your device. Uninstalling the app, or clearing its storage, removes all of it.</p>
+<p>Your games in progress, so you can pick up where you left off; your House Rules and other settings; your stats; whether you've seen the welcome screen; and a random number the app uses to pick your daily fortune. They never leave your device. Uninstalling the app, or clearing its storage, removes all of it.</p>
 <h2>Links</h2>
 <p>The About screen links to the card art's source and license. Tapping one opens your browser, which handles that visit under its own privacy policy.</p>
 <h2>What the app stores may collect</h2>
