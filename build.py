@@ -288,8 +288,8 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
     open(os.path.join(ROOT, "fixtures", "privacy", "index.html"), "w", encoding="utf-8").write(
         page("Photon Fixtures Privacy Policy | okamotodesigns", "Privacy policy for the Photon Fixtures app.", fpp, 2, path="fixtures/privacy/"))
 
-    # Scanner privacy policy (2026-12-10, Shadow's go; the app's About screen links here). Working app name
-    # "Scanner" until Shadow names it. Facts checked against phone-scanner code: listens and sends sACN/Art-Net
+    # Scanner privacy policy (2026-12-10, Shadow's go; the app's About screen links here). Named Photon Scanner
+    # by Shadow 2026-12-10. Facts checked against phone-scanner code: listens and sends sACN/Art-Net
     # on the local network only (multicast 239.255.x.x:5568, Art-Net 6454 incl. ArtPoll broadcast), GDTF Share
     # via Fixtures' GdtfShare.kt (AES-GCM in Android Keystore; signOut deletes password, list, files), bundled
     # OFL with no sync button, Play Billing unlock "tester_unlock", a random per-install sACN source ID kept in
@@ -297,9 +297,9 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
     spp = f"""
 <div class="wrap prose">
 <p><a href="../../">&larr; okamotodesigns</a></p>
-<h1>Scanner Privacy Policy</h1>
+<h1>Photon Scanner Privacy Policy</h1>
 <p class="date">Effective December 10, 2026</p>
-<p>Scanner is an sACN and Art-Net scanner and tester for Android from okamotodesigns.</p>
+<p>Photon Scanner is an sACN and Art-Net scanner and tester for Android from okamotodesigns.</p>
 <h2>The short version</h2>
 <p>okamotodesigns doesn't collect your data. The app has no ads, no analytics, and no okamotodesigns account. What it sees and keeps stays on your device.</p>
 <h2>Your lighting network</h2>
@@ -313,7 +313,7 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
 </ul>
 <h2 id="delete">Deleting your data</h2>
 <ul>
-<li><strong>Everything:</strong> uninstall the app, or clear its storage (Settings &gt; Apps &gt; Scanner &gt; Storage &gt; Clear storage).</li>
+<li><strong>Everything:</strong> uninstall the app, or clear its storage (Settings &gt; Apps &gt; Photon Scanner &gt; Storage &gt; Clear storage).</li>
 <li><strong>GDTF Share sign-in only:</strong> sign out on the About screen. This deletes the saved password, the fixture list, and the downloaded GDTF files.</li>
 </ul>
 <p>okamotodesigns holds no copy of any of it, so there is nothing to request from us. Your GDTF Share account itself is managed at gdtf-share.com, and purchase records are kept by Google Play.</p>
@@ -335,7 +335,7 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
 """
     os.makedirs(os.path.join(ROOT, "scanner", "privacy"), exist_ok=True)
     open(os.path.join(ROOT, "scanner", "privacy", "index.html"), "w", encoding="utf-8").write(
-        page("Scanner Privacy Policy | okamotodesigns", "Privacy policy for the Scanner app.", spp, 2, path="scanner/privacy/"))
+        page("Photon Scanner Privacy Policy | okamotodesigns", "Privacy policy for the Photon Scanner app.", spp, 2, path="scanner/privacy/"))
 
     # BeamCalc landing page.
     bc = """
