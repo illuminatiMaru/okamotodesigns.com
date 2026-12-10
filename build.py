@@ -153,8 +153,11 @@ def build():
 <div class="apps">
 <a class="app" href="beamcalc/"><img src="beamcalc/img/icon.png" alt=""><div><h3>Photon BeamCalc</h3><p>Throw distance, beam size, lens angle, and raked floor pools. On the App Store for iPhone and Google Play for Android.</p></div></a>
 <a class="app" href="fixtures/"><img src="fixtures/img/icon.png" alt=""><div><h3>Photon Fixtures</h3><p>Fixture modes, DMX charts, chain math, and patch sheets on your phone, from GDTF Share and the Open Fixture Library. On the App Store for iPhone and Google Play for Android.</p></div></a>
-<a class="app" href="hanafuda/"><img src="hanafuda/img/icon.png" alt=""><div><h3>Hanafuda Sensei</h3><p>Learn and play Koi-Koi, Sakura and Hachi-Hachi, three classic games with Japanese flower cards. Free, no ads, with a kids deck. Now in testing on iPhone and Android.</p></div></a>
 <a class="app" href="scanner/"><img src="scanner/img/icon.png" alt=""><div><h3>Photon Scanner</h3><p>See every sACN and Art-Net source on the network, check universes and levels, and test a fixture by name. Android in testing; iPhone in the works, waiting on Apple.</p></div></a>
+</div>
+<h3 class="apps-h">For the family table</h3>
+<div class="apps">
+<a class="app" href="hanafuda/"><img src="hanafuda/img/icon.png" alt=""><div><h3>Hanafuda Sensei</h3><p>Learn and play Koi-Koi, Sakura and Hachi-Hachi, three classic games with Japanese flower cards. Free, no ads, with a kids deck. Now in testing on iPhone and Android.</p></div></a>
 </div>
 </div></section>
 
