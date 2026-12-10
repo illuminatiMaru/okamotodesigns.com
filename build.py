@@ -154,6 +154,7 @@ def build():
 <a class="app" href="beamcalc/"><img src="beamcalc/img/icon.png" alt=""><div><h3>Photon BeamCalc</h3><p>Throw distance, beam size, lens angle, and raked floor pools. On the App Store for iPhone and Google Play for Android.</p></div></a>
 <a class="app" href="fixtures/"><img src="fixtures/img/icon.png" alt=""><div><h3>Photon Fixtures</h3><p>Fixture modes, DMX charts, chain math, and patch sheets on your phone, from GDTF Share and the Open Fixture Library. On the App Store for iPhone and Google Play for Android.</p></div></a>
 <a class="app" href="hanafuda/"><img src="hanafuda/img/icon.png" alt=""><div><h3>Hanafuda Sensei</h3><p>Learn and play Koi-Koi, Sakura and Hachi-Hachi, three classic games with Japanese flower cards. Free, no ads, with a kids deck. Now in testing on iPhone and Android.</p></div></a>
+<a class="app" href="scanner/"><img src="scanner/img/icon.png" alt=""><div><h3>Photon Scanner</h3><p>See every sACN and Art-Net source on the network, check universes and levels, and test a fixture by name. Android in testing; iPhone in the works, waiting on Apple.</p></div></a>
 </div>
 </div></section>
 
@@ -336,6 +337,36 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
     os.makedirs(os.path.join(ROOT, "scanner", "privacy"), exist_ok=True)
     open(os.path.join(ROOT, "scanner", "privacy", "index.html"), "w", encoding="utf-8").write(
         page("Photon Scanner Privacy Policy | okamotodesigns", "Privacy policy for the Photon Scanner app.", spp, 2, path="scanner/privacy/"))
+
+    # Photon Scanner page, icon = phone-scanner/art/icon-c-512.png (2026-12-10, Shadow: "android in testing, iphone in the works... waiting on apple").
+    # Facts from phone-scanner code: scanner free; Send test + single-fixture test = one-time unlock (tester_unlock);
+    # Wi-Fi or USB-C Ethernet; armed sends with auto-stop. iOS waits on Apple's multicast entitlement (3TKXW6H84Z).
+    sc = f"""
+<div class="wrap prose">
+<p><a href="../">&larr; okamotodesigns</a></p>
+<div class="app" style="border:0;padding:0;background:none"><img src="img/icon.png" alt=""><div><h1>Photon Scanner</h1><p class="date">An sACN and Art-Net scanner and tester from okamotodesigns</p></div></div>
+<p><strong>Android:</strong> in testing on Google Play. <strong>iPhone:</strong> in the works, waiting on Apple to approve the network permission it needs. Free to download, with a one-time unlock for the tester.</p>
+<p>The network check you want at the top of a call: who is actually sending on this network, on which universes, at what priority, and whether the data is clean, from the phone in your pocket.</p>
+<h2>What it does</h2>
+<ul>
+<li>Finds every sACN and Art-Net source on the network: name, address, universes, sACN priority, packet rate, and dropped and duplicate packets.</li>
+<li>Shows the live levels of any universe, all 512 channels.</li>
+<li>Works on Wi-Fi or plugged into the lighting network with a USB-C Ethernet adapter.</li>
+<li>Send test (unlock): put a single channel, a range, a chase, or a step-through walk onto any sACN or Art-Net universe, at the priority you choose, to check a node, a cable run, or a fixture without the desk.</li>
+<li>Fixture test (unlock): pick one fixture from the built-in Open Fixture Library or GDTF Share, set its address, and drive it by name, with Home and Locate and a fader for every channel.</li>
+<li>Built to be safe on a live rig: it tells you who else is on a universe and whether you would override them, sends only while armed, stops on its own after the time you set, and stops the moment you leave the app.</li>
+</ul>
+<h2>Feedback</h2>
+<p>If you run networks or program rigs and want something added, <a href="mailto:{EMAIL}?subject=Photon%20Scanner%20feedback">send me a note</a>.</p>
+<h2>Credits</h2>
+<p class="date"><img src="../fixtures/img/gdtf.svg" alt="GDTF logo" style="height:28px;width:28px;vertical-align:middle;margin-right:8px">Powered by GDTF. GDTF fixture files come from <a href="https://gdtf-share.com/">GDTF Share</a>, downloaded by each user with their own account.</p>
+<p class="date">Built-in fixture library from the <a href="https://open-fixture-library.org/">Open Fixture Library</a>, used under the MIT License.</p>
+<p class="date"><a href="privacy/">Privacy policy</a></p>
+</div>
+"""
+    os.makedirs(os.path.join(ROOT, "scanner"), exist_ok=True)
+    open(os.path.join(ROOT, "scanner", "index.html"), "w", encoding="utf-8").write(
+        page("Photon Scanner | okamotodesigns", "An sACN and Art-Net scanner and tester for your phone.", sc, 1, path="scanner/"))
 
     # BeamCalc landing page.
     bc = """
