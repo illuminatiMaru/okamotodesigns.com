@@ -288,6 +288,55 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
     open(os.path.join(ROOT, "fixtures", "privacy", "index.html"), "w", encoding="utf-8").write(
         page("Photon Fixtures Privacy Policy | okamotodesigns", "Privacy policy for the Photon Fixtures app.", fpp, 2, path="fixtures/privacy/"))
 
+    # Scanner privacy policy (2026-12-10, Shadow's go; the app's About screen links here). Working app name
+    # "Scanner" until Shadow names it. Facts checked against phone-scanner code: listens and sends sACN/Art-Net
+    # on the local network only (multicast 239.255.x.x:5568, Art-Net 6454 incl. ArtPoll broadcast), GDTF Share
+    # via Fixtures' GdtfShare.kt (AES-GCM in Android Keystore; signOut deletes password, list, files), bundled
+    # OFL with no sync button, Play Billing unlock "tester_unlock", a random per-install sACN source ID kept in
+    # prefs "tester", no analytics or ads. Android only.
+    spp = f"""
+<div class="wrap prose">
+<p><a href="../../">&larr; okamotodesigns</a></p>
+<h1>Scanner Privacy Policy</h1>
+<p class="date">Effective December 10, 2026</p>
+<p>Scanner is an sACN and Art-Net scanner and tester for Android from okamotodesigns.</p>
+<h2>The short version</h2>
+<p>okamotodesigns doesn't collect your data. The app has no ads, no analytics, and no okamotodesigns account. What it sees and keeps stays on your device.</p>
+<h2>Your lighting network</h2>
+<p>The scanner listens for sACN and Art-Net on the network your phone is connected to, and asks Art-Net devices on that network to identify themselves (an ArtPoll). The send test and fixture test send DMX on that same network, only while you have it armed and running. None of this traffic goes to okamotodesigns or anywhere outside your local network. When the app sends sACN it identifies itself with a random source ID made on your phone, and the name "okamotodesigns tester".</p>
+<h2>What stays on your device</h2>
+<ul>
+<li>The universes you add, and your send and fixture test settings.</li>
+<li>The random sACN source ID described above.</li>
+<li>Fixture files and the fixture list you download from GDTF Share.</li>
+<li>Whether you've bought the unlock, so it keeps working with no signal.</li>
+</ul>
+<h2 id="delete">Deleting your data</h2>
+<ul>
+<li><strong>Everything:</strong> uninstall the app, or clear its storage (Settings &gt; Apps &gt; Scanner &gt; Storage &gt; Clear storage).</li>
+<li><strong>GDTF Share sign-in only:</strong> sign out on the About screen. This deletes the saved password, the fixture list, and the downloaded GDTF files.</li>
+</ul>
+<p>okamotodesigns holds no copy of any of it, so there is nothing to request from us. Your GDTF Share account itself is managed at gdtf-share.com, and purchase records are kept by Google Play.</p>
+<h2>GDTF Share sign-in (optional)</h2>
+<p>If you sign in to GDTF Share, the app sends your username and password only to gdtf-share.com, over an encrypted connection, to get the fixture list and fixture files. Your password is stored encrypted on your device in the Android Keystore so the app can sign in again for you. It is never sent to okamotodesigns. GDTF Share handles your account under its own privacy policy.</p>
+<h2>Open Fixture Library</h2>
+<p>The Open Fixture Library ships inside the app and works offline. The app doesn't contact it.</p>
+<h2>Purchases</h2>
+<p>The optional unlock is sold through Google Play, which handles payment. okamotodesigns never sees your card details. The app only learns whether you own the unlock. okamotodesigns may see the order records Google Play provides to developers.</p>
+<h2>What the app store may collect</h2>
+<p>Google Play handles downloads and may collect information under its own privacy policy. okamotodesigns may see the summary sales, install, and crash reports it provides to developers.</p>
+<h2>Children</h2>
+<p>The app isn't directed at children, and okamotodesigns collects no information from anyone, including children.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be posted here with a new effective date.</p>
+<h2>Contact</h2>
+<p>okamotodesigns: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+</div>
+"""
+    os.makedirs(os.path.join(ROOT, "scanner", "privacy"), exist_ok=True)
+    open(os.path.join(ROOT, "scanner", "privacy", "index.html"), "w", encoding="utf-8").write(
+        page("Scanner Privacy Policy | okamotodesigns", "Privacy policy for the Scanner app.", spp, 2, path="scanner/privacy/"))
+
     # BeamCalc landing page.
     bc = """
 <div class="wrap prose">
