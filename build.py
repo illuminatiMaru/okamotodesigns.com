@@ -157,7 +157,7 @@ def build():
 </div>
 <h3 class="apps-h">For the family table</h3>
 <div class="apps">
-<a class="app" href="hanafuda/"><img src="hanafuda/img/icon.png" alt=""><div><h3>Hanafuda Sensei</h3><p>Learn and play Koi-Koi, Sakura and Hachi-Hachi, three classic games with Japanese flower cards. Free, no ads, with a kids deck. Now in testing on iPhone and Android.</p></div></a>
+<a class="app" href="hanafuda/"><img src="hanafuda/img/icon.png" alt=""><div><h3>Hanafuda Sensei</h3><p>Learn and play Koi-Koi, Sakura and Hachi-Hachi, three classic games with Japanese flower cards. Free, no ads, with a kids deck. On the App Store and Google Play.</p></div></a>
 </div>
 </div></section>
 
@@ -425,17 +425,20 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
     # Android on both pages (2026-11-22, Shadow's go): the public Play listing, an early access track with
     #   open invites, so one tap to install. The Google Group, closed test and internal test are no longer linked.
     # Printed QR codes point at both URLs, so neither may ever move. An empty link reads "coming soon".
+    # STORE FLIP 2026-12-10 (Shadow's go, after iOS 1.4 was approved): both pages now link the App Store
+    #   and Google Play production listings; TestFlight links kept below for reference only.
+    HANAFUDA_APPSTORE = "https://apps.apple.com/us/app/hanafuda-sensei-koi-koi-more/id6837547738"  # verified 200 on 2026-12-10
     HANAFUDA_FAMILY_SLUG = "family-k7q2xm"
     HANAFUDA_TF_PUBLIC = "https://testflight.apple.com/join/hw1J8Vyx"  # TestFlight "Public beta" group
     HANAFUDA_TF_FAMILY = "https://testflight.apple.com/join/rVdumQnX"  # TestFlight "Family" group, 50 max
-    HANAFUDA_PLAY = "https://play.google.com/store/apps/details?id=com.okamotodesigns.hanafuda"  # early access, open invites
+    HANAFUDA_PLAY = "https://play.google.com/store/apps/details?id=com.okamotodesigns.hanafuda"  # production since 2026-12-01
 
     def step_link(url, label):
         if url:
             return f'<a class="btn" href="{url}">{label}</a>'
         return f'<span class="btn" style="opacity:.55">{label} (link coming soon)</span>'
 
-    def hanafuda_page(up, intro, tf_link):
+    def hanafuda_page(up, intro):
         return f"""
 <div class="wrap prose">
 <div class="app" style="border:0;padding:0;background:none"><img src="{up}img/icon.png" alt=""><div><h1>Hanafuda Sensei</h1><p class="date">Learn and play Koi-Koi, Sakura and Hachi-Hachi, from okamotodesigns</p></div></div>
@@ -452,37 +455,30 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
 <li>Stats, a card gallery by month, and full rules pages.</li>
 </ul>
 <p>Pick your phone:</p>
-<h2>iPhone</h2>
-<ol>
-<li>Get the free <a href="https://apps.apple.com/us/app/testflight/id899247664">TestFlight</a> app from the App Store.</li>
-<li>Come back here and tap: {step_link(tf_link, "Join on iPhone")}</li>
-<li>TestFlight opens. Tap Accept, then Install.</li>
-</ol>
+<h2>iPhone and iPad</h2>
+<p>{step_link(HANAFUDA_APPSTORE, "Download on the App Store")}</p>
 <h2>Android</h2>
-<ol>
-<li>Tap {step_link(HANAFUDA_PLAY, "Get it on Google Play")}, then Install. It's listed as early access while it's in beta.</li>
-</ol>
-<p>Something broken or confusing? <a href="mailto:{EMAIL}?subject=Hanafuda%20Sensei%20feedback">Tell me</a>. That's the whole point of a beta.</p>
+<p>{step_link(HANAFUDA_PLAY, "Get it on Google Play")}</p>
+<p>Had the test version from TestFlight? Get the App Store version instead; test versions stop working when their test ends.</p>
+<p>Something broken or confusing? <a href="mailto:{EMAIL}?subject=Hanafuda%20Sensei%20feedback">Tell me</a>.</p>
 <p class="date">Card art: the traditional-color hanafuda designs by Louie Mantia and すけじょ, card back by Spenĉjo, from <a href="https://commons.wikimedia.org/wiki/Category:SVG_Hanafuda_with_traditional_colors_(black_border)">Wikimedia Commons</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="{up}cards/">Download the card files</a>. The kids deck is our own artwork, © okamotodesigns.</p>
 <p class="date"><a href="{up}privacy/">Privacy policy</a></p>
 </div>
 """
 
     hf_public = hanafuda_page("",
-        "<p><strong>Beta testers wanted.</strong> Hanafuda is the Japanese flower card game. Play Koi-Koi, its classic two-player game; Sakura, the Hawaii-style game where every card you capture counts; or Hachi-Hachi, the classic Japanese game for three players. "
+        "<p><strong>Free on iPhone and Android.</strong> Hanafuda is the Japanese flower card game. Play Koi-Koi, its classic two-player game; Sakura, the Hawaii-style game where every card you capture counts; or Hachi-Hachi, the classic Japanese game for three players. "
         "Hanafuda Sensei teaches you as you play, with a coach and pictured rules. It's free, with no ads and no account. "
-        "Try it, and tell me where it lost you.</p>",
-        HANAFUDA_TF_PUBLIC)
+        "</p>")
     os.makedirs(os.path.join(ROOT, "hanafuda"), exist_ok=True)
     open(os.path.join(ROOT, "hanafuda", "index.html"), "w", encoding="utf-8").write(
-        page("Hanafuda Sensei | okamotodesigns", "Learn and play Koi-Koi, Sakura and Hachi-Hachi, games with Japanese flower cards. Free, no ads, with a kids deck. Beta testers wanted on iPhone and Android.", hf_public, 1, path="hanafuda/"))
+        page("Hanafuda Sensei | okamotodesigns", "Learn and play Koi-Koi, Sakura and Hachi-Hachi, games with Japanese flower cards. Free, no ads, with a kids deck. Free on iPhone and Android.", hf_public, 1, path="hanafuda/"))
 
     hf_family = hanafuda_page("../",
-        "<p>This is an early test version for family. It's free, with no ads and no account.</p>",
-        HANAFUDA_TF_FAMILY)
+        "<p>For family. It's free on iPhone and Android, with no ads and no account.</p>")
     os.makedirs(os.path.join(ROOT, "hanafuda", HANAFUDA_FAMILY_SLUG), exist_ok=True)
     open(os.path.join(ROOT, "hanafuda", HANAFUDA_FAMILY_SLUG, "index.html"), "w", encoding="utf-8").write(
-        page("Hanafuda Sensei | okamotodesigns", "Hanafuda Sensei family test.", hf_family, 2,
+        page("Hanafuda Sensei | okamotodesigns", "Hanafuda Sensei for family.", hf_family, 2,
              path=f"hanafuda/{HANAFUDA_FAMILY_SLUG}/", noindex=True))
 
     # Hanafuda Sensei privacy policy (2026-11-20; 2026-11-22 adds Sakura, settings and stats; 2026-12-07 adds Hachi-Hachi and the 1.3 fortune number, a random Long stored under SaveStore key "omikuji", never sent). Facts checked against the app code: no network
