@@ -64,6 +64,12 @@ CLIENTS = ["National Education Association", "Lighthouse Immersive", "PRG", "4Wa
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Tilt+Neon&display=swap" rel="stylesheet">'
 e = html.escape
 
+# Cache-buster for style.css (2026-12-12, Shadow's go): GitHub Pages serves it with max-age=600, so after a CSS
+# change a browser could pair new HTML with the old stylesheet for 10 minutes (Edge stacked the new store badges).
+# The ?v= fingerprint changes whenever the file does, so browsers fetch the new one at once.
+import hashlib
+CSS_VER = hashlib.sha256(open(os.path.join(ROOT, "assets", "style.css"), "rb").read()).hexdigest()[:10]
+
 
 def page(title, desc, body, depth, head_class="page", path="", noindex=False):
     up = "../" * depth
@@ -82,7 +88,7 @@ def page(title, desc, body, depth, head_class="page", path="", noindex=False):
 <meta name="theme-color" content="#08090b">
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
 {FONTS}
-<link rel="stylesheet" href="{up}assets/style.css">
+<link rel="stylesheet" href="{up}assets/style.css?v={CSS_VER}">
 </head>
 <body>
 <header class="site-head {head_class}"><div class="wrap">
