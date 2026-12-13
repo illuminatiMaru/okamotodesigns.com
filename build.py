@@ -13,6 +13,26 @@ SITE = "https://okamotodesigns.com"
 EMAIL = "shadow@okamotodesigns.com"
 LANES = ["Lighting Design and Programming", "Media and Sceptron", "Electrics and Production"]
 
+# Official store badges (2026-12-12, Shadow's go), in assets/badges/, used unaltered:
+#   app-store.svg = Apple's black "Download on the App Store" badge, from toolbox.marketingtools.apple.com
+#     (the old tools.applemarketingtools.com host no longer resolves).
+#   google-play.png = Google's en_badge_web_generic.png (646x250, 41 px transparent padding all round, visible 564x168).
+# Every app page shows them in one row right under the app's name, same spot on every page.
+# Sizing: Apple at 48 px tall; Google scaled so its visible badge is also 48 px (71.4 px with a -11.7 px margin).
+# The width/height attributes keep the size right even if a stale style.css is cached.
+def store_badges(up, appstore, play):
+    return (f'<div class="stores">'
+            f'<a href="{appstore}"><img src="{up}assets/badges/app-store.svg" alt="Download on the App Store" width="144" height="48"></a>'
+            f'<a href="{play}"><img class="gp" src="{up}assets/badges/google-play.png" alt="Get it on Google Play" width="184" height="71"></a>'
+            f'</div>')
+
+FIXTURES_APPSTORE = "https://apps.apple.com/us/app/photon-fixtures/id6835563139"
+FIXTURES_PLAY = "https://play.google.com/store/apps/details?id=com.okamotodesigns.photonfixtures"
+BEAMCALC_APPSTORE = "https://apps.apple.com/us/app/photon-beamcalc/id6835239986"
+BEAMCALC_PLAY = "https://play.google.com/store/apps/details?id=com.okamotodesigns.photonbeamcalc"
+SCANNER_APPSTORE = "https://apps.apple.com/us/app/photon-scanner/id6846445780"  # live 2026-12-12, verified 200
+SCANNER_PLAY = "https://play.google.com/store/apps/details?id=com.okamotodesigns.scanner"  # production 1.0 (4), live 2026-12-12
+
 # Show copy keyed by work/ folder slug. Roles are exactly as Shadow confirmed them.
 SHOWS = {
     "awhonn-2026": ("AWHONN 2026 Convention", "LD and Programmer", "2026", "General session lighting for the AWHONN national convention."),
@@ -153,7 +173,7 @@ def build():
 <div class="apps">
 <a class="app" href="beamcalc/"><img src="beamcalc/img/icon.png" alt=""><div><h3>Photon BeamCalc</h3><p>Throw distance, beam size, lens angle, and raked floor pools. On the App Store for iPhone and Google Play for Android.</p></div></a>
 <a class="app" href="fixtures/"><img src="fixtures/img/icon.png" alt=""><div><h3>Photon Fixtures</h3><p>Fixture modes, DMX charts, chain math, and patch sheets on your phone, from GDTF Share and the Open Fixture Library. On the App Store for iPhone and Google Play for Android.</p></div></a>
-<a class="app" href="scanner/"><img src="scanner/img/icon.png" alt=""><div><h3>Photon Scanner</h3><p>See every sACN and Art-Net source on the network, check universes and levels, and test a fixture by name. Android in testing; iPhone in the works, waiting on Apple.</p></div></a>
+<a class="app" href="scanner/"><img src="scanner/img/icon.png" alt=""><div><h3>Photon Scanner</h3><p>See every sACN and Art-Net source on the network, check universes and levels, and test a fixture by name. On the App Store for iPhone and Google Play for Android.</p></div></a>
 </div>
 <h3 class="apps-h">For the family table</h3>
 <div class="apps">
@@ -219,7 +239,8 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
 <div class="wrap prose">
 <p><a href="../">&larr; okamotodesigns</a></p>
 <div class="app" style="border:0;padding:0;background:none"><img src="img/icon.png" alt=""><div><h1>Photon Fixtures</h1><p class="date">A fixture and patch app from okamotodesigns</p></div></div>
-<p><strong><a href="https://apps.apple.com/us/app/photon-fixtures/id6835563139">Download on the App Store</a></strong> for iPhone. <strong><a href="https://play.google.com/store/apps/details?id=com.okamotodesigns.photonfixtures">Get it on Google Play</a></strong> for Android, in open testing. Free to download, with a one-time unlock for Patched, Favorites, and Shows.</p>
+{store_badges("../", FIXTURES_APPSTORE, FIXTURES_PLAY)}
+<p>For iPhone and Android. Free to download, with a one-time unlock for Patched, Favorites, and Shows.</p>
 <p>The answers you go hunting for in a PDF manual at load-in, on your phone: what a fixture's modes are, what every channel does, how many fit in a universe, and where each one lands in the patch.</p>
 <h2>What it does</h2>
 <ul>
@@ -297,13 +318,16 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
     # on the local network only (multicast 239.255.x.x:5568, Art-Net 6454 incl. ArtPoll broadcast), GDTF Share
     # via Fixtures' GdtfShare.kt (AES-GCM in Android Keystore; signOut deletes password, list, files), bundled
     # OFL with no sync button, Play Billing unlock "tester_unlock", a random per-install sACN source ID kept in
-    # prefs "tester", no analytics or ads. Android only.
+    # prefs "tester", no analytics or ads.
+    # 2026-12-12 (Shadow's go, iOS 1.0 live; Apple's privacy URL points here): covers iPhone too. iOS facts checked in
+    # photon-scanner-ios: GDTF password in the Keychain (KeychainCredentialStore), signOut deletes it plus list and files
+    # (photon-fixtures-ios GdtfShare.swift), source ID UUID in UserDefaults "tester.cid", StoreKit unlock cached in UserDefaults.
     spp = f"""
 <div class="wrap prose">
 <p><a href="../../">&larr; okamotodesigns</a></p>
 <h1>Photon Scanner Privacy Policy</h1>
-<p class="date">Effective December 10, 2026</p>
-<p>Photon Scanner is an sACN and Art-Net scanner and tester for Android from okamotodesigns.</p>
+<p class="date">Effective December 12, 2026</p>
+<p>Photon Scanner is an sACN and Art-Net scanner and tester for iPhone, iPad and Android from okamotodesigns.</p>
 <h2>The short version</h2>
 <p>okamotodesigns doesn't collect your data. The app has no ads, no analytics, and no okamotodesigns account. What it sees and keeps stays on your device.</p>
 <h2>Your lighting network</h2>
@@ -317,18 +341,19 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
 </ul>
 <h2 id="delete">Deleting your data</h2>
 <ul>
-<li><strong>Everything:</strong> uninstall the app, or clear its storage (Settings &gt; Apps &gt; Photon Scanner &gt; Storage &gt; Clear storage).</li>
+<li><strong>Everything on iPhone or iPad:</strong> delete the app.</li>
+<li><strong>Everything on Android:</strong> uninstall the app, or clear its storage (Settings &gt; Apps &gt; Photon Scanner &gt; Storage &gt; Clear storage).</li>
 <li><strong>GDTF Share sign-in only:</strong> sign out on the About screen. This deletes the saved password, the fixture list, and the downloaded GDTF files.</li>
 </ul>
-<p>okamotodesigns holds no copy of any of it, so there is nothing to request from us. Your GDTF Share account itself is managed at gdtf-share.com, and purchase records are kept by Google Play.</p>
+<p>okamotodesigns holds no copy of any of it, so there is nothing to request from us. Your GDTF Share account itself is managed at gdtf-share.com, and purchase records are kept by Google Play or the Apple App Store.</p>
 <h2>GDTF Share sign-in (optional)</h2>
-<p>If you sign in to GDTF Share, the app sends your username and password only to gdtf-share.com, over an encrypted connection, to get the fixture list and fixture files. Your password is stored encrypted on your device in the Android Keystore so the app can sign in again for you. It is never sent to okamotodesigns. GDTF Share handles your account under its own privacy policy.</p>
+<p>If you sign in to GDTF Share, the app sends your username and password only to gdtf-share.com, over an encrypted connection, to get the fixture list and fixture files. Your password is stored encrypted on your device (in the iPhone Keychain or the Android Keystore) so the app can sign in again for you. It is never sent to okamotodesigns. GDTF Share handles your account under its own privacy policy.</p>
 <h2>Open Fixture Library</h2>
 <p>The Open Fixture Library ships inside the app and works offline. The app doesn't contact it.</p>
 <h2>Purchases</h2>
-<p>The optional unlock is sold through Google Play, which handles payment. okamotodesigns never sees your card details. The app only learns whether you own the unlock. okamotodesigns may see the order records Google Play provides to developers.</p>
-<h2>What the app store may collect</h2>
-<p>Google Play handles downloads and may collect information under its own privacy policy. okamotodesigns may see the summary sales, install, and crash reports it provides to developers.</p>
+<p>The optional unlock is sold through Google Play or the Apple App Store, which handle payment. okamotodesigns never sees your card details. The app only learns whether you own the unlock. okamotodesigns may see the order records those stores provide to developers.</p>
+<h2>What the app stores may collect</h2>
+<p>Google Play and the Apple App Store handle downloads and may collect information under their own privacy policies. okamotodesigns may see the summary sales, install, and crash reports those stores provide to developers.</p>
 <h2>Children</h2>
 <p>The app isn't directed at children, and okamotodesigns collects no information from anyone, including children.</p>
 <h2>Changes</h2>
@@ -343,18 +368,20 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
 
     # Photon Scanner page, icon = phone-scanner/art/icon-c-512.png (2026-12-10, Shadow: "android in testing, iphone in the works... waiting on apple").
     # Facts from phone-scanner code: scanner free; Send test + single-fixture test = one-time unlock (tester_unlock);
-    # Wi-Fi or USB-C Ethernet; armed sends with auto-stop. iOS waits on Apple's multicast entitlement (3TKXW6H84Z).
+    # Wi-Fi or an Ethernet adapter; armed sends with auto-stop. LIVE on both stores 2026-12-12 (Play 1.0 (4), iOS 1.0);
+    # store badges replaced the "Android in testing, iPhone waiting on Apple" line the same day (Shadow's go).
     sc = f"""
 <div class="wrap prose">
 <p><a href="../">&larr; okamotodesigns</a></p>
 <div class="app" style="border:0;padding:0;background:none"><img src="img/icon.png" alt=""><div><h1>Photon Scanner</h1><p class="date">An sACN and Art-Net scanner and tester from okamotodesigns</p></div></div>
-<p><strong>Android:</strong> in testing on Google Play. <strong>iPhone:</strong> in the works, waiting on Apple to approve the network permission it needs. Free to download, with a one-time unlock for the tester.</p>
+{store_badges("../", SCANNER_APPSTORE, SCANNER_PLAY)}
+<p>For iPhone, iPad and Android. Free to download, with a one-time unlock for the tester.</p>
 <p>The network check you want at the top of a call: who is actually sending on this network, on which universes, at what priority, and whether the data is clean, from the phone in your pocket.</p>
 <h2>What it does</h2>
 <ul>
 <li>Finds every sACN and Art-Net source on the network: name, address, universes, sACN priority, packet rate, and dropped and duplicate packets.</li>
 <li>Shows the live levels of any universe, all 512 channels.</li>
-<li>Works on Wi-Fi or plugged into the lighting network with a USB-C Ethernet adapter.</li>
+<li>Works on Wi-Fi or plugged into the lighting network with an Ethernet adapter.</li>
 <li>Send test (unlock): put a single channel, a range, a chase, or a step-through walk onto any sACN or Art-Net universe, at the priority you choose, to check a node, a cable run, or a fixture without the desk.</li>
 <li>Fixture test (unlock): pick one fixture from the built-in Open Fixture Library or GDTF Share, set its address, and drive it by name, with Home and Locate and a fader for every channel.</li>
 <li>Built to be safe on a live rig: it tells you who else is on a universe and whether you would override them, sends only while armed, stops on its own after the time you set, and stops the moment you leave the app.</li>
@@ -372,10 +399,12 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
         page("Photon Scanner | okamotodesigns", "An sACN and Art-Net scanner and tester for your phone.", sc, 1, path="scanner/"))
 
     # BeamCalc landing page.
-    bc = """
+    bc = f"""
 <div class="wrap prose">
 <p><a href="../">&larr; okamotodesigns</a></p>
 <div class="app" style="border:0;padding:0;background:none"><img src="img/icon.png" alt=""><div><h1>Photon BeamCalc</h1><p class="date">A lighting beam calculator from okamotodesigns</p></div></div>
+{store_badges("../", BEAMCALC_APPSTORE, BEAMCALC_PLAY)}
+<p>Free for iPhone and Android.</p>
 <p>Photon BeamCalc answers the questions you get on a site visit or in the middle of a focus call, without a laptop or a signal.</p>
 <h2>What it does</h2>
 <ul>
@@ -386,7 +415,7 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
 </ul>
 <div class="shots"><img src="img/1-throw-feet.jpg" alt="Throw distance screen"><img src="img/2-pool-feet.jpg" alt="Raked floor pool screen"></div>
 <p>Results assume a round beam on a level floor. Check them before you rely on them on a show. Photon BeamCalc calculates lighting beams, not structural beams, and it isn't for rigging or load calculations.</p>
-<p><strong><a href="https://apps.apple.com/us/app/photon-beamcalc/id6835239986">Download on the App Store</a></strong> for iPhone. <strong><a href="https://play.google.com/store/apps/details?id=com.okamotodesigns.photonbeamcalc">Get it on Google Play</a></strong> for Android. <a href="privacy/">Privacy policy</a>.</p>
+<p class="date"><a href="privacy/">Privacy policy</a></p>
 </div>
 """
     open(os.path.join(ROOT, "beamcalc", "index.html"), "w", encoding="utf-8").write(
@@ -433,15 +462,11 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
     HANAFUDA_TF_FAMILY = "https://testflight.apple.com/join/rVdumQnX"  # TestFlight "Family" group, 50 max
     HANAFUDA_PLAY = "https://play.google.com/store/apps/details?id=com.okamotodesigns.hanafuda"  # production since 2026-12-01
 
-    def step_link(url, label):
-        if url:
-            return f'<a class="btn" href="{url}">{label}</a>'
-        return f'<span class="btn" style="opacity:.55">{label} (link coming soon)</span>'
-
     def hanafuda_page(up, intro):
         return f"""
 <div class="wrap prose">
 <div class="app" style="border:0;padding:0;background:none"><img src="{up}img/icon.png" alt=""><div><h1>Hanafuda Sensei</h1><p class="date">Learn and play Koi-Koi, Sakura and Hachi-Hachi, from okamotodesigns</p></div></div>
+{store_badges(up + "../", HANAFUDA_APPSTORE, HANAFUDA_PLAY)}
 <p><em>For my dad, Kazuto, and my uncle, Matsuo, who patiently taught me to play Sakura when I was a child.</em></p>
 {intro}
 <h2>What's in it</h2>
@@ -454,11 +479,6 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
 <li>Plays upright or sideways on iPhone, Android phones and Android tablets.</li>
 <li>Stats, a card gallery by month, and full rules pages.</li>
 </ul>
-<p>Pick your phone:</p>
-<h2>iPhone and iPad</h2>
-<p>{step_link(HANAFUDA_APPSTORE, "Download on the App Store")}</p>
-<h2>Android</h2>
-<p>{step_link(HANAFUDA_PLAY, "Get it on Google Play")}</p>
 <p>Had the test version from TestFlight? Get the App Store version instead; test versions stop working when their test ends.</p>
 <p>Something broken or confusing? <a href="mailto:{EMAIL}?subject=Hanafuda%20Sensei%20feedback">Tell me</a>.</p>
 <p class="date">Card art: the traditional-color hanafuda designs by Louie Mantia and すけじょ, card back by Spenĉjo, from <a href="https://commons.wikimedia.org/wiki/Category:SVG_Hanafuda_with_traditional_colors_(black_border)">Wikimedia Commons</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="{up}cards/">Download the card files</a>. The kids deck is our own artwork, © okamotodesigns.</p>
