@@ -178,12 +178,12 @@ def build():
 <p class="sub">Small apps for the job, made by a working LD, and one for the family table.</p>
 <div class="apps">
 <a class="app" href="beamcalc/"><img src="beamcalc/img/icon.png" alt=""><div><h3>Photon BeamCalc</h3><p>Throw distance, beam size, lens angle, and raked floor pools. On the App Store for iPhone and Google Play for Android.</p></div></a>
-<a class="app" href="fixtures/"><img src="fixtures/img/icon.png" alt=""><div><h3>Photon Fixtures</h3><p>Fixture modes, DMX charts, chain math, and patch sheets on your phone, from GDTF Share and the Open Fixture Library. On the App Store for iPhone and Google Play for Android.</p></div></a>
+<a class="app" href="fixtures/"><img src="fixtures/img/icon.png" alt=""><div><h3>Photon Fixtures</h3><p>Fixture modes, DMX charts, chain math, and patch sheets on your phone, from GDTF Share and the Open Fixture Library, with MVR export for grandMA3 and Vectorworks. On the App Store for iPhone and Google Play for Android.</p></div></a>
 <a class="app" href="scanner/"><img src="scanner/img/icon.png" alt=""><div><h3>Photon Scanner</h3><p>See every sACN and Art-Net source on the network, check universes and levels, and test a fixture by name. On the App Store for iPhone and Google Play for Android.</p></div></a>
 </div>
 <h3 class="apps-h">For the family table</h3>
 <div class="apps">
-<a class="app" href="hanafuda/"><img src="hanafuda/img/icon.png" alt=""><div><h3>Hanafuda Sensei</h3><p>Learn and play Koi-Koi, Sakura and Hachi-Hachi, three classic games with Japanese flower cards. Free, no ads, with a kids deck. On the App Store and Google Play.</p></div></a>
+<a class="app" href="hanafuda/"><img src="hanafuda/img/icon.png" alt=""><div><h3>Hanafuda Sensei</h3><p>Learn and play Koi-Koi, Sakura, Hachi-Hachi and Go-Stop, four classic games with flower cards. Free, no ads, with a coach. On the App Store and Google Play.</p></div></a>
 </div>
 </div></section>
 
@@ -246,7 +246,7 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
 <p><a href="../">&larr; okamotodesigns</a></p>
 <div class="app" style="border:0;padding:0;background:none"><img src="img/icon.png" alt=""><div><h1>Photon Fixtures</h1><p class="date">A fixture and patch app from okamotodesigns</p></div></div>
 {store_badges("../", FIXTURES_APPSTORE, FIXTURES_PLAY)}
-<p>For iPhone and Android. Free to download, with a one-time unlock for Patched, Favorites, and Shows.</p>
+<p>For iPhone and Android. Free to download, with a one-time unlock for MVR export, show files, multiple Shows, Sections, and the Patched and Favorites filters.</p>
 <p>The answers you go hunting for in a PDF manual at load-in, on your phone: what a fixture's modes are, what every channel does, how many fit in a universe, and where each one lands in the patch.</p>
 <h2>What it does</h2>
 <ul>
@@ -254,6 +254,8 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
 <li>Chain math: how many fit in a universe with no fixture split, and the total channels for any count.</li>
 <li>Build a patch: add fixtures by quantity and position, start new universes, and get each unit's address and fixture number.</li>
 <li>Export a clean patch sheet as a PDF for the crew, plus a CSV with one row per fixture (number, universe, address, mode, position, notes) that you can import into Lightwright.</li>
+<li>MVR export (unlock): send the patch to grandMA3, Vectorworks and other MVR tools, each section as a layer, with the GDTF files and a starting 3D layout. Works with fixtures from GDTF Share.</li>
+<li>Sections, multiple shows, and show files (unlock): split a big rig into positions or zones, keep a patch for every show, and send a whole show to another phone or keep a backup.</li>
 <li>Works offline. Save GDTF fixtures to your phone before you head into a venue with no signal. No ads, and the built-in library needs no account.</li>
 </ul>
 <div class="shots"><img src="img/fixture.jpg" alt="Fixture screen with mode, chain math, and channel list"><img src="img/patch.jpg" alt="Patch screen with fixture counts and addresses"></div>
@@ -279,7 +281,7 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
 <div class="wrap prose">
 <p><a href="../">&larr; Photon Fixtures</a></p>
 <h1>Photon Fixtures Privacy Policy</h1>
-<p class="date">Effective November 14, 2026</p>
+<p class="date">Effective December 28, 2026</p>
 <p>Photon Fixtures is a lighting fixture library and patch app from okamotodesigns, for Android and iPhone.</p>
 <h2>The short version</h2>
 <p>okamotodesigns doesn't collect your data. The app has no ads, no analytics, and no okamotodesigns account. What you build in it stays on your device.</p>
@@ -302,7 +304,7 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
 <h2>Library sync (optional)</h2>
 <p>The Sync button on the About screen downloads Open Fixture Library updates from GitHub. The request carries nothing about you beyond what any web request does, such as your IP address, which GitHub handles under its own privacy policy.</p>
 <h2>Exports</h2>
-<p>Export creates a PDF and a CSV on your device. They only leave it when you choose where to send them.</p>
+<p>Export creates files on your device: a PDF and a CSV, an MVR file, or a show file. They only leave it when you choose where to send them. An MVR file includes the full GDTF fixture files, so the app may download those from GDTF Share when you export.</p>
 <h2>Purchases</h2>
 <p>The optional unlock is sold through Google Play or the Apple App Store, which handle payment. okamotodesigns never sees your card details. The app only learns whether you own the unlock. okamotodesigns may see the order records the stores provide to developers.</p>
 <h2>What the app stores may collect</h2>
@@ -387,6 +389,7 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
 <ul>
 <li>Finds every sACN and Art-Net source on the network: name, address, universes, sACN priority, packet rate, and dropped and duplicate packets.</li>
 <li>Shows the live levels of any universe, all 512 channels.</li>
+<li>Levels dim and say NOT LIVE when a source goes quiet.</li>
 <li>Works on Wi-Fi or plugged into the lighting network with an Ethernet adapter.</li>
 <li>Send test (unlock): put a single channel, a range, a chase, or a step-through walk onto any sACN or Art-Net universe, at the priority you choose, to check a node, a cable run, or a fixture without the desk.</li>
 <li>Fixture test (unlock): pick one fixture from the built-in Open Fixture Library or GDTF Share, set its address, and drive it by name, with Home and Locate and a fader for every channel.</li>
@@ -432,12 +435,12 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
 <div class="wrap prose">
 <p><a href="../">&larr; Photon BeamCalc</a></p>
 <h1>Photon BeamCalc Privacy Policy</h1>
-<p class="date">Effective November 6, 2026</p>
+<p class="date">Effective December 28, 2026</p>
 <p>Photon BeamCalc is a lighting beam calculator from okamotodesigns, for Android and iPhone.</p>
 <h2>What the app collects</h2>
 <p>Nothing. The app has no accounts, ads, or analytics, and it doesn't use the internet. The numbers you enter stay on your device and are never sent to okamotodesigns or anyone else.</p>
 <h2>What stays on your device</h2>
-<p>The app remembers whether you chose feet or meters. Uninstalling the app removes that setting.</p>
+<p>The app remembers whether you chose feet or meters, and may keep the last numbers you entered so they're still there when you come back. Uninstalling the app removes all of it.</p>
 <h2>What the app stores may collect</h2>
 <p>Google Play and the Apple App Store handle downloads and may collect information under their own privacy policies. okamotodesigns may see the summary sales, install, and crash reports those stores provide to developers.</p>
 <h2>Children</h2>
@@ -471,34 +474,35 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
     def hanafuda_page(up, intro):
         return f"""
 <div class="wrap prose">
-<div class="app" style="border:0;padding:0;background:none"><img src="{up}img/icon.png" alt=""><div><h1>Hanafuda Sensei</h1><p class="date">Learn and play Koi-Koi, Sakura and Hachi-Hachi, from okamotodesigns</p></div></div>
+<div class="app" style="border:0;padding:0;background:none"><img src="{up}img/icon.png" alt=""><div><h1>Hanafuda Sensei</h1><p class="date">Learn and play Koi-Koi, Sakura, Hachi-Hachi and Go-Stop, from okamotodesigns</p></div></div>
 {store_badges(up + "../", HANAFUDA_APPSTORE, HANAFUDA_PLAY)}
 <p><em>For my dad, Kazuto, and my uncle, Matsuo, who patiently taught me to play Sakura when I was a child.</em></p>
 {intro}
 <h2>What's in it</h2>
 <ul>
-<li>Three games: Koi-Koi; Sakura, the Hawaii-style game, for 2 to 6 players with partners at 4 or 6; and Hachi-Hachi, for three players. All played against the computer.</li>
+<li>Four games: Koi-Koi; Sakura, for 2 to 7 players with partners at 4 or 6; Hachi-Hachi, with up to 6 at the table; and Go-Stop, for 2 to 6. All played against the computer.</li>
+<li>Eight computer players, each with their own style. Every new game draws who sits down.</li>
 <li>Learn as you play: a coach that points out a better play, a tracker that shows which scoring hands you're working toward, and pictures of the cards that scored.</li>
 <li>House Rules, so it plays the way your family plays.</li>
 <li>Card sounds recorded from a real deck slapped on wood, with a switch to turn them off.</li>
-<li>Two decks: the classic traditional art, and a free kids deck with big, simple pictures.</li>
+<li>Two decks: the classic traditional art, and a free Simple deck with big, clear pictures.</li>
 <li>Plays upright or sideways on iPhone, Android phones and Android tablets.</li>
 <li>Stats, a card gallery by month, and full rules pages.</li>
 </ul>
 <p>Had the test version from TestFlight? Get the App Store version instead; test versions stop working when their test ends.</p>
 <p>Something broken or confusing? <a href="mailto:{EMAIL}?subject=Hanafuda%20Sensei%20feedback">Tell me</a>.</p>
-<p class="date">Card art: the traditional-color hanafuda designs by Louie Mantia and すけじょ, card back by Spenĉjo, from <a href="https://commons.wikimedia.org/wiki/Category:SVG_Hanafuda_with_traditional_colors_(black_border)">Wikimedia Commons</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="{up}cards/">Download the card files</a>. The kids deck is our own artwork, © okamotodesigns.</p>
+<p class="date">Card art: the traditional-color hanafuda designs by Louie Mantia and すけじょ, card back by Spenĉjo, from <a href="https://commons.wikimedia.org/wiki/Category:SVG_Hanafuda_with_traditional_colors_(black_border)">Wikimedia Commons</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="{up}cards/">Download the card files</a>. The Simple deck is our own artwork, © okamotodesigns.</p>
 <p class="date"><a href="{up}privacy/">Privacy policy</a></p>
 </div>
 """
 
     hf_public = hanafuda_page("",
-        "<p><strong>Free on iPhone and Android.</strong> Hanafuda is the Japanese flower card game. Play Koi-Koi, its classic two-player game; Sakura, the Hawaii-style game where every card you capture counts; or Hachi-Hachi, the classic Japanese game for three players. "
+        "<p><strong>Free on iPhone and Android.</strong> Hanafuda is the Japanese flower card game. Play Koi-Koi, its classic two-player game; Sakura, the Hawaii-style game where every card you capture counts; Hachi-Hachi, the classic Japanese game for three; or Go-Stop, Korea's favorite with the same cards. "
         "Hanafuda Sensei teaches you as you play, with a coach and pictured rules. It's free, with no ads and no account. "
         "</p>")
     os.makedirs(os.path.join(ROOT, "hanafuda"), exist_ok=True)
     open(os.path.join(ROOT, "hanafuda", "index.html"), "w", encoding="utf-8").write(
-        page("Hanafuda Sensei | okamotodesigns", "Learn and play Koi-Koi, Sakura and Hachi-Hachi, games with Japanese flower cards. Free, no ads, with a kids deck. Free on iPhone and Android.", hf_public, 1, path="hanafuda/"))
+        page("Hanafuda Sensei | okamotodesigns", "Learn and play Koi-Koi, Sakura, Hachi-Hachi and Go-Stop with Japanese flower cards. A coach, no ads, free on iPhone and Android.", hf_public, 1, path="hanafuda/"))
 
     hf_family = hanafuda_page("../",
         "<p>For family. It's free on iPhone and Android, with no ads and no account.</p>")
@@ -513,8 +517,8 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
 <div class="wrap prose">
 <p><a href="../">&larr; Hanafuda Sensei</a></p>
 <h1>Hanafuda Sensei Privacy Policy</h1>
-<p class="date">Effective December 7, 2026</p>
-<p>Hanafuda Sensei is a hanafuda game (Koi-Koi, Sakura and Hachi-Hachi) from okamotodesigns, for Android and iPhone.</p>
+<p class="date">Effective December 28, 2026</p>
+<p>Hanafuda Sensei is a hanafuda game (Koi-Koi, Sakura, Hachi-Hachi and Go-Stop) from okamotodesigns, for Android and iPhone.</p>
 <h2>What the app collects</h2>
 <p>Nothing. The app has no accounts, ads, analytics, or tracking, and it doesn't use the internet. Nothing about you or your games is sent to okamotodesigns or anyone else.</p>
 <h2>What stays on your device</h2>
