@@ -116,7 +116,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .lb img { max-height: 100%; max-width: 100%; object-fit: contain; }
 
 /* Long text (privacy) */
-.prose { max-width: 700px; padding: 120px 0 90px; }
+.prose { max-width: 740px; padding: 120px 20px 90px; }
 .prose h1 { font: 400 clamp(38px, 5vw, 58px)/1.1 var(--display); margin: 0 0 6px; }
 .prose h2 { font-size: 21px; margin: 32px 0 8px; }
 .prose p, .prose li { color: #c9d1d9; }
