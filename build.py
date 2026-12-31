@@ -513,22 +513,36 @@ addEventListener('keydown', ev => {{ if (ev.key === 'Escape') lb.classList.remov
 
     # Hanafuda Sensei privacy policy (2026-11-20; 2026-11-22 adds Sakura, settings and stats; 2026-12-07 adds Hachi-Hachi and the 1.3 fortune number, a random Long stored under SaveStore key "omikuji", never sent). Facts checked against the app code: no network
     # code at all; it saves the running match (seed and moves) and a "welcome seen" flag on the device.
+    # 2026-12-30 (Shadow): 1.7's leaderboards, off until Connect. Source wording: hanafuda-gostop/store/store-copy-1.7.md. True for 1.6 too.
     hpp = f"""
 <div class="wrap prose">
 <p><a href="../">&larr; Hanafuda Sensei</a></p>
 <h1>Hanafuda Sensei Privacy Policy</h1>
-<p class="date">Effective December 28, 2026</p>
+<p class="date">Effective December 30, 2026</p>
 <p>Hanafuda Sensei is a hanafuda game (Koi-Koi, Sakura, Hachi-Hachi and Go-Stop) from okamotodesigns, for Android and iPhone.</p>
-<h2>What the app collects</h2>
-<p>Nothing. The app has no accounts, ads, analytics, or tracking, and it doesn't use the internet. Nothing about you or your games is sent to okamotodesigns or anyone else.</p>
+<h2>The short version</h2>
+<p>Unless you choose to connect the online leaderboards, the app sends nothing to anyone. There are no ads, no tracking, and no okamotodesigns account. Every game works offline.</p>
+<h2>Online leaderboards and achievements (version 1.7 and later)</h2>
+<p>These are off until you tap Connect on the Leaderboards page. If you never do, nothing in this section applies to you.</p>
+<p>If you connect, the app uses Google Play Games on Android, or Game Center on iPhone and iPad. That service gets:</p>
+<ul>
+<li>your player account with that service, so it knows whose scores they are</li>
+<li>your best game, best hand and win streak scores, for games that count toward the leaderboards</li>
+<li>the achievements you've earned, including ones from before you connected</li>
+</ul>
+<p>Other players may see your player name and scores, depending on your settings with that service. Google and Apple also collect some information about how their own software runs, and handle all of this under their own privacy policies: <a href="https://policies.google.com/privacy">Google</a> and <a href="https://www.apple.com/legal/privacy/data/en/game-center/">Apple's Game Center</a>.</p>
+<p>okamotodesigns runs no server and gets no copy of your games. We can see the leaderboards, as other players can, and the summary numbers Google and Apple provide to developers.</p>
+<h2>Turning it off</h2>
+<p>Tap Turn off on the Leaderboards page, and the app stops sending anything new. That doesn't remove what was already sent. On Android, you can delete it from your Google Play Games profile. On iPhone and iPad, it stays in Game Center, and Apple handles requests about it.</p>
 <h2>What stays on your device</h2>
-<p>Your games in progress, so you can pick up where you left off; your House Rules and other settings; your stats; whether you've seen the welcome screen; and a random number the app uses to pick your daily fortune. They never leave your device. Uninstalling the app, or clearing its storage, removes all of it.</p>
+<p>Your games in progress; your House Rules and other settings; your stats, including your record against each member of the family; your best scores and achievements; whether you've seen the welcome screen; a random number the app uses to pick your daily fortune; and, if you connect, a note of which player account you used and what's been sent. okamotodesigns never receives any of it.</p>
+<p>If you back up your device with Google or Apple, that backup may include your games, stats and settings. Your leaderboard connection is left out, so a new device starts with it off. Uninstalling the app removes what's on the device.</p>
 <h2>Links</h2>
-<p>The About screen links to the card art's source and license. Tapping one opens your browser, which handles that visit under its own privacy policy.</p>
+<p>The About screen links to the card art's source and license, our card file page, and this policy. Tapping one opens your browser, which handles that visit under its own privacy policy.</p>
 <h2>What the app stores may collect</h2>
 <p>Google Play, the Apple App Store, and TestFlight handle downloads and may collect information under their own privacy policies. okamotodesigns may see the summary install, crash, and tester reports those stores provide to developers.</p>
 <h2>Children</h2>
-<p>okamotodesigns collects no information from anyone, including children.</p>
+<p>okamotodesigns doesn't collect information from anyone, including children. The leaderboards are off unless someone connects them, and they need a Google Play Games or Game Center account, which has its own age rules.</p>
 <h2>Changes</h2>
 <p>If this policy changes, the new version will be posted here with a new effective date.</p>
 <h2>Contact</h2>
