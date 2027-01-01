@@ -24,7 +24,7 @@
 <p><a href="../">&larr; okamotodesigns</a></p>
 <div class="app" style="border:0;padding:0;background:none"><img src="img/icon.png" alt=""><div><h1>Photon Scanner</h1><p class="date">An sACN and Art-Net scanner and tester from okamotodesigns</p></div></div>
 <div class="stores"><a href="https://apps.apple.com/us/app/photon-scanner/id6846445780"><img src="../assets/badges/app-store.svg" alt="Download on the App Store" width="144" height="48"></a><a href="https://play.google.com/store/apps/details?id=com.okamotodesigns.scanner"><img class="gp" src="../assets/badges/google-play.png" alt="Get it on Google Play" width="184" height="71"></a></div>
-<p>For iPhone, iPad and Android. Free to download, with a one-time unlock for the tester.</p>
+<p>For iPhone, iPad and Android. Free to download, with a one-time unlock for the tester and for saving recordings.</p>
 <p>The network check you want at the top of a call: who is actually sending on this network, on which universes, at what priority, and whether the data is clean, from the phone in your pocket.</p>
 <h2>What it does</h2>
 <ul>
@@ -36,6 +36,20 @@
 <li>Fixture test (unlock): pick one fixture from the built-in Open Fixture Library or GDTF Share, set its address, and drive it by name, with Home and Locate and a fader for every channel.</li>
 <li>Built to be safe on a live rig: it tells you who else is on a universe and whether you would override them, sends only while armed, stops on its own after the time you set, and stops the moment you leave the app.</li>
 </ul>
+<h2>Look back: what just flashed?</h2>
+<p>The rig flashes and everybody looks at you. While Photon Scanner is open it remembers what every source sent, so you can go back to that moment and see which source did it, on which channel, and when. Even if it only lasted a single frame.</p>
+<p class="date">On Android now, coming to iPhone and iPad with 1.2.</p>
+<div class="shots" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><img src="img/flash.jpg" alt="Find a flash: channels that popped and went right back, with the source and the time"><img src="img/levels.jpg" alt="All 512 levels at the moment of the flash, with channel 363 outlined at full"><img src="img/moves.jpg" alt="Every move channel 363 made, with the source and the time"></div>
+<ul>
+<li>Find a flash lists every channel that popped and went right back, across every universe at once.</li>
+<li>Levels shows all 512 channels at that moment, opened right at the one that flashed. Drag the timeline to see what came before and after.</li>
+<li>Know the channel? Type it in and see every move it made, and who moved it.</li>
+<li>The trouble list flags two sources on one universe, a source that went silent, priority changes, dropped packets, and a universe that went to zero.</li>
+<li>It only looks back. It never plays anything onto your network.</li>
+<li>Save and share (unlock): keep a recording, or send it or a one-page PDF report to someone else. Anyone with Photon Scanner can open a recording for free.</li>
+</ul>
+<p><img src="img/report.png" alt="One-page PDF report: the flash on channel 363, and who was sending at that moment" style="border-radius:8px"></p>
+<p class="date">It knows only what reached your phone while the app was open. Art-Net sent straight to a node won't show up, and how far back it goes depends on how busy the network is.</p>
 <h2>Feedback</h2>
 <p>If you run networks or program rigs and want something added, <a href="mailto:shadow@okamotodesigns.com?subject=Photon%20Scanner%20feedback">send me a note</a>.</p>
 <h2>Credits</h2>
